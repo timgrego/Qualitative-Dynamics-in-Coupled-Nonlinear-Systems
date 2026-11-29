@@ -1,55 +1,85 @@
 # Qualitative Dynamics in Coupled Nonlinear Systems
 
-Research notebooks from my ongoing work as a volunteer research assistant at Kyiv National University, supervised by **Prof. Ihor Samoilenko** and **Assoc. Prof. Roman Yakymiv**.
+Research notebooks and a mathematical working note from my ongoing work as a volunteer research assistant at Kyiv National University, supervised by **Prof. Ihor Samoilenko** and **Assoc. Prof. Roman Yakymiv**.
 
-This project investigates how the qualitative behaviour of coupled nonlinear discrete-time systems changes with their parameters. It combines numerical simulation, parameter-space exploration, machine-learning classification and mathematical analysis.
+This project investigates how the qualitative behaviour of coupled nonlinear discrete-time systems changes with their parameters. I combine numerical simulation, parameter-space exploration, machine-learning classification and mathematical analysis to study dynamical regimes and candidate transitions between them.
 
-**Status:** Ongoing research. The notebooks document an evolving investigation, including exploratory experiments and earlier approaches.
+**Status:** Ongoing research. This repository documents the development of the investigation, including exploratory experiments, earlier approaches and their limitations.
+
+## Start here
+
+- **[Main computational investigation](notebooks/Regions_and_boundaries.ipynb):** classification of numerical validity, near-stationary versus oscillatory behaviour, and candidate transition intervals.
+- **[Mathematical working note](notes/Asymptotic_Increment_Score_Working_Note.pdf):** properties of an asymptotic increment score under fixed-point and periodic convergence, with a discussion of what these results imply for bifurcation analysis.
+- **[Research overview](https://timgrego.github.io/research/):** context, my contributions and the current direction of the project.
 
 ## Research questions
 
-- Which parameter configurations produce valid dynamics?
-- How can stable and oscillatory regimes be identified efficiently within a large parameter space?
-- How do changes in coupling and other parameters affect the system’s qualitative behaviour?
-- Under what assumptions can numerically observed regime transitions be given a rigorous mathematical interpretation?
+- Which parameter configurations produce trajectories that satisfy the numerical validity checks?
+- How can near-stationary and oscillatory behaviour be identified efficiently within a large parameter space?
+- How do changes in coupling and local parameters affect the observed dynamics?
+- Under what assumptions can numerical regime transitions be given a rigorous mathematical interpretation?
 
 ## Model and methods
 
-The initial model describes two interacting locations through coupled Lotka–Volterra dynamics, normalisation and a conflict mechanism. The investigation explores how local dynamics and interactions between locations jointly determine the behaviour of the full system.
+The initial model describes two interacting locations, each containing two populations with local Lotka–Volterra dynamics. A discrete-time update combines these local dynamics with normalisation, a conflict interaction and restoration of the population totals.
 
-The computational work involves:
+The investigation varies the six local parameters and the interaction parameter \(\alpha\), while holding them fixed during each simulation.
 
-1. **Simulation:** implementing the discrete-time model and reproducing results from earlier work by the supervisors.
+My work includes:
+
+1. **Simulation:** implementing the model and reproducing results from earlier work by my supervisors.
 2. **Parameter exploration:** sampling parameter configurations and examining the resulting trajectories.
-3. **Validity classification:** identifying regions that satisfy the model’s admissibility criteria and separating them from invalid or divergent dynamics.
-4. **Regime classification:** distinguishing stable and oscillatory behaviour within valid regions.
-5. **Transition analysis:** investigating changes under parameter variation and examining the mathematical justification of a numerical transition criterion.
+3. **Validity classification:** learning which configurations pass the numerical validity checks.
+4. **Regime classification:** distinguishing numerically near-stationary and oscillatory behaviour.
+5. **Transition classification:** learning regions associated with intervals flagged by a numerical transition criterion.
+6. **Mathematical analysis:** investigating the relationship between increment scores, limiting behaviour and bifurcations.
 
-The classification approach has evolved from an initial Gaussian-process classifier towards separate validity and regime classifiers, reflecting the difficulty of analysing a parameter space containing substantial regions of invalid dynamics.
+The classification approach developed from an initial Gaussian-process experiment into separate models for validity, regime classification and transition-interval membership.
 
-## Mathematical analysis
+## Repository guide
 
-The theoretical work investigates the assumptions needed to relate a numerical regime-transition criterion to stability and bifurcations.
+| File | Purpose |
+|---|---|
+| [cyclic_migration.ipynb](notebooks/cyclic_migration.ipynb) | Model simulations and exploration of cyclic-migration dynamics. |
+| [SampleTransitionData.ipynb](notebooks/SampleTransitionData.ipynb) | Sampling procedure for the initial scan-level transition dataset, including the score definition and methodological limitations. |
+| [TransitionClassificationEDA.ipynb](notebooks/TransitionClassificationEDA.ipynb) | Initial Gaussian-process classification experiment and exploratory analysis. |
+| [Regions_and_boundaries.ipynb](notebooks/Regions_and_boundaries.ipynb) | Main investigation using separate validity, regime and transition classifiers. |
+| [model_A_data_sampler.ipynb](notebooks/model_A_data_sampler.ipynb) | Data sampling for the validity classifier. |
+| [model_B_data_sampler.ipynb](notebooks/model_B_data_sampler.ipynb) | Data sampling for the regime classifier. |
+| [model_C_data_sampler.ipynb](notebooks/model_C_data_sampler.ipynb) | Data sampling for candidate transition intervals. |
+| [Asymptotic_Increment_Score_Working_Note.pdf](notes/Asymptotic_Increment_Score_Working_Note.pdf) | Mathematical results and their limitations. |
+| [October 2026 presentation](presentations/RA%20meeting%20Oct%202026.pdf) | Historical supervisor-meeting slides reflecting the direction of the project at that time. |
 
-A change in a numerical regime label does not, by itself, establish a bifurcation. Finite simulation horizons, numerical tolerances and classification errors must be considered when interpreting computational results.
+## Mathematical analysis and interpretation
+
+The working note considers an asymptotic increment score for the full state \((P,R)\). It shows that convergence to a fixed point gives a zero score, while phase-aligned convergence to a nontrivial periodic orbit gives a positive score. Under the stated alternatives for limiting behaviour, the score therefore distinguishes these two cases.
+
+This does **not** establish an intervening bifurcation of the full system. Different limiting orbits can coexist, and parameter variation can change which one a selected initial condition approaches.
+
+The numerical experiments use a finite observation window, a threshold and an increment score based on \(P\). Connecting this projected score to the full-state result requires additional assumptions, discussed in the sampling notebook.
+
+The original datasets and reported classifier results are retained as records of their respective sampling procedures. The original product criterion and the proposed explicit label-change criterion are distinguished in the documentation; equivalence with an updated sampler is not claimed.
+
+Throughout the project, numerically detected transitions are treated as **candidates for further investigation**, rather than certified bifurcations. Classification metrics measure agreement with the generated numerical labels.
 
 ## Current direction
 
-The research is being extended towards information diffusion on social-media platforms and is integrated with my University of London final-year project, **Predictive Modelling of Social Media Trend Emergence**.
+This research is integrated with my University of London final-year project, **Predictive Modelling of Social Media Trend Emergence**.
 
-The current direction replaces the Lotka–Volterra component with a discretised information-warfare model while retaining a coupled-system framework. Planned work includes:
+The current direction replaces the Lotka–Volterra component with a discretised information-warfare model while retaining the coupled-system framework. Planned work includes:
 
 - Parameter identification using public Telegram data.
-- Predictive validation and analysis of dynamical regimes.
-- Investigation of model predictive control for specified objectives.
+- Predictive validation of the fitted model.
+- Analysis of its qualitative dynamical regimes.
+- Investigation of model predictive control for specified objectives under constraints.
 
-These are ongoing or planned extensions rather than completed results.
+These extensions are ongoing or planned work. The notebooks currently presented here primarily document the Lotka–Volterra investigation.
 
 ## Using the notebooks
 
-The notebooks record different stages of the research and should be read as individual experiments. Earlier notebooks may use different models, classifiers or assumptions from later work.
+The notebooks record different stages of the research and should be read as individual experiments. Before running one, review its imports, data-download cells, file paths and simulation settings. Some experiments require external datasets and long simulation runs.
 
-Before running a notebook, review its imports, parameter settings and any data or file-path requirements. When comparing results, check the simulation horizon, numerical tolerances and definitions used to label trajectories.
+When comparing results, check the initial conditions, parameter ranges, simulation horizon, observation window, numerical threshold and labelling rule. Changes to these settings can change the generated labels.
 
 This repository serves as a research record rather than a packaged software library.
 
