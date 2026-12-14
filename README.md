@@ -2,7 +2,7 @@
 
 Research notebooks and a mathematical working note from my ongoing work as a volunteer research assistant at Kyiv National University, supervised by **Prof. Ihor Samoilenko** and **Assoc. Prof. Roman Yakymiv**.
 
-This project investigates how the qualitative behaviour of coupled nonlinear discrete-time systems changes with their parameters. I combine numerical simulation, parameter-space exploration, machine-learning classification and mathematical analysis to study dynamical regimes and candidate transitions between them.
+This project investigates how the qualitative behaviour of a coupled nonlinear discrete-time system changes with their parameters. I combine numerical simulation, parameter-space exploration, machine-learning classification and mathematical analysis to study dynamical regimes and candidate transitions between them.
 
 **Status:** Ongoing research. This repository documents the development of the investigation, including exploratory experiments, earlier approaches and their limitations.
 
@@ -23,7 +23,7 @@ This project investigates how the qualitative behaviour of coupled nonlinear dis
 
 The initial model describes two interacting locations, each containing two populations with local Lotka–Volterra dynamics. A discrete-time update combines these local dynamics with normalisation, a conflict interaction and restoration of the population totals.
 
-The investigation varies the six local parameters and the interaction parameter \(\alpha\), while holding them fixed during each simulation.
+The investigation varies the six local parameters and the interaction parameter $\alpha$, while holding them fixed during each simulation.
 
 My work includes:
 
@@ -52,28 +52,37 @@ The classification approach developed from an initial Gaussian-process experimen
 
 ## Mathematical analysis and interpretation
 
-The working note considers an asymptotic increment score for the full state \((P,R)\). It shows that convergence to a fixed point gives a zero score, while phase-aligned convergence to a nontrivial periodic orbit gives a positive score. Under the stated alternatives for limiting behaviour, the score therefore distinguishes these two cases.
+The working note considers an asymptotic increment score for the full state $(P,R)$. It shows that convergence to a fixed point gives a zero score, while phase-aligned convergence to a nontrivial periodic orbit gives a positive score. Under the stated alternatives for limiting behaviour, the score therefore distinguishes these two cases.
 
 This does **not** establish an intervening bifurcation of the full system. Different limiting orbits can coexist, and parameter variation can change which one a selected initial condition approaches.
 
-The numerical experiments use a finite observation window, a threshold and an increment score based on \(P\). Connecting this projected score to the full-state result requires additional assumptions, discussed in the sampling notebook.
+The numerical experiments use a finite observation window, a threshold and an increment score based on $P$. Connecting this projected score to the full-state result requires additional assumptions, discussed in the sampling notebook.
 
 The original datasets and reported classifier results are retained as records of their respective sampling procedures. The original product criterion and the proposed explicit label-change criterion are distinguished in the documentation; equivalence with an updated sampler is not claimed.
 
 Throughout the project, numerically detected transitions are treated as **candidates for further investigation**, rather than certified bifurcations. Classification metrics measure agreement with the generated numerical labels.
 
-## Current direction
+## Current Direction
 
-This research is integrated with my University of London final-year project, **Predictive Modelling of Social Media Trend Emergence**.
+This research is integrated with my University of London final-year
+project, **Predictive Modelling of Social Media Trend Emergence**.
 
-The current direction replaces the Lotka–Volterra component with a discretised information-warfare model while retaining the coupled-system framework. Planned work includes:
+The adapted system replaces the Lotka–Volterra component with a
+discretised information diffusion model while retaining the original
+coupling mechanism. The objective is to investigate whether modelling
+intercommunity interactions improves predictive performance.
 
-- Parameter identification using public Telegram data.
-- Predictive validation of the fitted model.
-- Analysis of its qualitative dynamical regimes.
-- Investigation of model predictive control for specified objectives under constraints.
+Current work includes:
 
-These extensions are ongoing or planned work. The notebooks currently presented here primarily document the Lotka–Volterra investigation.
+- Sensitivity-based identifiability analysis and parameter estimation.
+- Preliminary parameter recovery and predictive validation on synthetic data.
+- Parameter identification and predictive validation using public Telegram data.
+
+Potential extensions include qualitative regime analysis of the adapted
+system and model predictive control (MPC) to achieve specified objectives.
+
+The notebooks in this repository primarily document the original
+Lotka–Volterra investigation.
 
 ## Using the notebooks
 
