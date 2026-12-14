@@ -1,4 +1,4 @@
-# Qualitative Dynamics in Coupled Nonlinear Systems
+# Qualitative Dynamics in a Coupled Nonlinear Systems
 
 Research notebooks and a mathematical working note from my ongoing work as a volunteer research assistant at Kyiv National University, supervised by **Prof. Ihor Samoilenko** and **Assoc. Prof. Roman Yakymiv**.
 
